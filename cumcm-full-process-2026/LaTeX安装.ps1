@@ -39,4 +39,4 @@ if (Test-Command 'xelatex') {
     Write-Host "MiKTeX 已装好。请关掉本窗口、重新打开 PowerShell，运行 xelatex --version 验证。" -ForegroundColor Yellow
 }
 Write-Host "首次编译中文论文时会自动联网补装宏包，慢是正常的；弹窗问是否安装时点允许。"
-Write-Host "接下来看 期末论文使用说明.md 或 templates/论文骨架/使用说明.md"
+Write-Host "接下来看本目录的 期末论文使用说明.md 或 templates/论文骨架/使用说明.md"

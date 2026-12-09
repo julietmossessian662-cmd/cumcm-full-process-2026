@@ -68,4 +68,4 @@ if (-not $NoLaTeX) {
         Write-Host "xelatex 要重新打开终端后才会进 PATH。MiKTeX 首次编译中文模板会自动补装缺失宏包，请保持联网并允许安装。" -ForegroundColor Yellow
     }
 }
-Write-Host "完成。接下来看仓库里的 期末论文使用说明.md" -ForegroundColor Green
+Write-Host "完成。接下来看本目录的 期末论文使用说明.md" -ForegroundColor Green

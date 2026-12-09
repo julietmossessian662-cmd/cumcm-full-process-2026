@@ -1,19 +1,21 @@
 ---
 name: cumcm-full-process-2026
-description: "Use for CUMCM 国赛: 全流程作战、选题判断、论文工程、模板脚本."
-version: 1.3.0
+description: "Use for CUMCM 国赛全流程（选题/建模/验证/合规/提交），以及任何论文写作：期末论文、课程论文、科研论文的 LaTeX/Word 骨架、三线表、配图、排版核查与优秀论文因子学习."
+version: 1.4.0
 author: Hermes Agent
 license: MIT
-platforms: [windows]
+platforms: [windows, macos, linux]
 metadata:
   hermes:
-    tags: [CUMCM, 数学建模, 国赛, 论文分析, 竞赛策略]
+    tags: [CUMCM, 数学建模, 国赛, 论文写作, 期末论文, LaTeX, Word, 三线表, 论文分析, 竞赛策略]
 ---
 
 # CUMCM 国赛作战（2026）
 
 ## 0. 资产导航
 
+- `期末论文使用说明.md` —— **同学写期末论文**：装环境 → 交给 Agent → 一句话提示词（Word / LaTeX 双路线）
+- `一键安装.ps1` / `LaTeX安装.ps1` —— 环境安装（仅 Windows；macOS/Linux 手动装 Python + TeX 发行版，核心脚本跨平台）
 - `references/全流程作战手册-2026.md` —— **全流程作战手册**（备赛 → 选题之夜 → 分工协作 → AI 协同流水线 → 建模验证 → 论文工程 → 合规红线 → 提交日 playbook → 坑清单）
 - `references/公开案例-获奖论文拆解.md` —— **公开获奖论文完整案例**（从赛题到论文的打法对照 + 检查清单）
 - `templates/论文骨架/` —— **LaTeX 论文工程骨架**（复制即用：main / preamble / 摘要页 / 章节占位 / build.bat / compile_check.sh）
@@ -22,7 +24,8 @@ metadata:
 - 把任何材料改写成公开版发布前，先过 `references/公开出库红线-2026.md` 的扫描流程（全量扫描 + 复核）。
 
 ## 何时用（When to Use）
-用户进行全国大学生数学建模竞赛相关工作：选题判断、赛题/优秀论文分析、论文方法论、竞赛规则核对。
+- 全国大学生数学建模竞赛相关工作：选题判断、赛题/优秀论文分析、论文方法论、竞赛规则核对。
+- **任何论文写作**：期末论文 / 课程论文 / 科研论文的骨架（LaTeX 或 Word）、三线表、配图、排版核查、定稿自检、优秀论文因子学习。同学场景直接读 `期末论文使用说明.md`。
 
 ## 一、2026 关键规则（写作/编程前必读）
 - 本科组从 A/B/C 任选一题；D/E 为高职高专组（本技能聚焦本科组）。
