@@ -16,7 +16,7 @@ metadata:
 
 - `references/全流程作战手册-2026.md` —— **全流程作战手册**（备赛 → 选题之夜 → 分工协作 → AI 协同流水线 → 建模验证 → 论文工程 → 合规红线 → 提交日 playbook → 坑清单）
 - `templates/论文骨架/` —— **LaTeX 论文工程骨架**（复制即用：main / preamble / 摘要页 / 章节占位 / build.bat / compile_check.sh）
-- `scripts/` —— 通用工具：`配图模板.py`（出图）、`渲染目检.sh`（关键页转图）、`全文核查.py`（文本审校）、`支撑材料打包.py`（打包+md5）、`知网检索.py`（文献检索）、`因子频率扫描.py`（获奖论文频次分析）
+- `scripts/` —— 通用工具：`配图模板.py`（出图）、`渲染目检.sh` / `渲染目检.py`（关键页转图，py 版只需 pymupdf）、`全文核查.py`（文本审校）、`支撑材料打包.py`（打包+md5）、`知网检索.py`（文献检索）、`因子频率扫描.py`（获奖论文频次分析）、`Word论文模板.py`（生成 Word 期末论文骨架，写课程论文用）
 - 环境要求：TeX Live（xelatex 需在 PATH）；Python（pymupdf、matplotlib）
 - 把任何材料改写成公开版发布前，先过 `references/公开出库红线-2026.md` 的扫描流程（全量扫描 + 复核）。
 
