@@ -43,6 +43,7 @@ cumcm-full-process-2026/
 | `支撑材料打包.py` | 把支撑材料打成 zip 并算 md5（提交要用） | 改 `STAGE`/`OUT_ZIP` 两个路径 → `python 支撑材料打包.py` |
 | `知网检索.py` | 抓知网检索结果（标题+链接） | 在 browser-use 环境里跑，把检索词换成你的 |
 | `因子频率扫描.py` | 统计一批获奖论文里各种写法的出现频率 | `python 因子频率扫描.py <论文txt根目录>` |
+| `三线表生成.py` | CSV 数据 → 科研三线表（LaTeX，小数点对齐） | `python 三线表生成.py 数据.csv -o 表格.tex --caption "表标题"` |
 
 > 定稿有个"四件套"纪律，每改一轮都跑一遍：批改脚本 → 全量重编（三个 0）→ 全文核查 → 关键页渲染目检。详见手册第 6 节。
 
@@ -59,6 +60,7 @@ cumcm-full-process-2026/
 
 ## 环境要求
 
+- **安装脚本**：`一键安装.ps1`（Python + 依赖 + LaTeX 全装，`-NoLaTeX` 跳过 LaTeX）；`LaTeX安装.ps1`（只装 LaTeX）。
 - **当 AI 技能用**：把 `cumcm-full-process-2026/` 整个目录复制进你的 skills 目录即可，入口是 `SKILL.md`。不装技能也能直接读文档、用模板和脚本。
 - **LaTeX**：装 TeX Live，保证 `xelatex` 在 PATH 里（模板用 xelatex 编译中文）。
 - **Python**：`配图模板.py` 要 matplotlib + numpy；`全文核查.py` 要 pymupdf（`pip install pymupdf matplotlib numpy`）。

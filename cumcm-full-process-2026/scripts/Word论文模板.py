@@ -10,6 +10,7 @@
 依赖：python-docx（pip install python-docx）
 """
 from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -35,6 +36,43 @@ def centered(doc, text, size=12, bold=False, east_font="宋体"):
     run.font.name = "Times New Roman"
     run._element.rPr.rFonts.set(qn("w:eastAsia"), east_font)
     return p
+
+
+def _border(parent, tag, val, sz):
+    el = OxmlElement(tag)
+    el.set(qn("w:val"), val)
+    if val != "none":
+        el.set(qn("w:sz"), str(sz))
+        el.set(qn("w:color"), "000000")
+    parent.append(el)
+
+
+def add_three_line_table(doc, caption, header, rows):
+    """科研论文三线表：顶线/底线粗线 + 表头下栏目线，无竖线"""
+    centered(doc, caption, size=10.5, bold=True, east_font="黑体")
+    table = doc.add_table(rows=1 + len(rows), cols=len(header))
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+
+    borders = OxmlElement("w:tblBorders")
+    _border(borders, "w:top", "single", 12)
+    _border(borders, "w:bottom", "single", 12)
+    for edge in ("w:left", "w:right", "w:insideH", "w:insideV"):
+        _border(borders, edge, "none", 0)
+    table._tbl.tblPr.append(borders)
+
+    for cell in table.rows[0].cells:
+        tc_borders = OxmlElement("w:tcBorders")
+        _border(tc_borders, "w:bottom", "single", 6)
+        cell._tc.get_or_add_tcPr().append(tc_borders)
+
+    for r, row in enumerate([header] + rows):
+        for c, text in enumerate(row):
+            p = table.rows[r].cells[c].paragraphs[0]
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.first_line_indent = Pt(0)
+            run = p.add_run(str(text))
+            run.font.bold = (r == 0)
+    doc.add_paragraph()
 
 
 def main():
@@ -88,6 +126,15 @@ def main():
     for title, hint in chapters:
         doc.add_heading(title, level=1)
         doc.add_paragraph(f"（{hint}）")
+        if title.startswith("四、"):
+            add_three_line_table(
+                doc,
+                "表1 不同方案的结果对比（示例数据，请替换）",
+                ["方案", "误差 / m", "耗时 / s", "得分"],
+                [["方案 A", "0.168", "12.35", "86.5"],
+                 ["方案 B", "0.037", "15.20", "92.3"],
+                 ["方案 C", "0.030", "18.74", "90.1"]],
+            )
 
     # ---------- 参考文献（GB/T 7714 顺序编码制占位，只列真实存在的文献） ----------
     doc.add_heading("参考文献", level=1)
