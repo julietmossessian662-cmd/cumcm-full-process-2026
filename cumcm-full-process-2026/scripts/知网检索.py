@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 # 知网(CNKI)检索结果抓取 —— 在 browser-use 环境运行
-#   （Hermes 浏览器工具 / browser-use CLI；new_tab / wait_for_load / js 为环境预置函数）
+#   （browser-use CLI；new_tab / wait_for_load / js 为环境预置函数）
 # 用法：作为 browser-use 的脚本输入执行；输出标题+链接 JSON（前 25 条）
 # 多页检索：循环里改页码参数即可
 # 注意：仅用于个人科研文献检索；遵守目标网站条款与访问频率限制
-new_tab("https://kns.cnki.net/kns8s/defaultresult/index?kw=" + "测向交叉定位")
+new_tab("https://kns.cnki.net/kns8s/defaultresult/index?kw=" + "你的检索词")
 wait_for_load()
 import json, time
 time.sleep(1)

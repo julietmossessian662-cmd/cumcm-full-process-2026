@@ -5,7 +5,7 @@
   1) 用装有 matplotlib 的 Python 运行（跑时 env -u PYTHONPATH 可避免依赖串台）
   2) 改 OUT 为论文工程 figures/（或中转目录）→ 按 Q1..Q4 补图 → python 配图模板.py
 
-实战要点（教训）：
+要点：
   - 中文字体必须设 Microsoft YaHei，否则方块；
   - 标签避免 S1 类下标字符（字体缺字会渲染成怪符号）→ 写 S1、psi 等 ASCII；
   - PDF（矢量）给 LaTeX 用、PNG 用于预览目检；文件名用 qX-含义 风格。
@@ -62,12 +62,12 @@ ax.grid(axis="y", alpha=0.25)
 ax.set_title("示例：方案对比")
 save(fig, "example-bar", pdf=True)
 
-# ============ 示例 3：饼图（时间构成） ============
+# ============ 示例 3：饼图（构成占比） ============
 fig, ax = plt.subplots(figsize=(7.2, 5.4))
-ax.pie([77.8, 17.7, 3.0, 1.5],
-       labels=["移动", "检测", "换频", "清除"], startangle=90,
+ax.pie([40, 30, 20, 10],
+       labels=["类别A", "类别B", "类别C", "类别D"], startangle=90,
        wedgeprops=dict(width=0.55, edgecolor="w"))
-ax.set_title("示例：时间构成")
+ax.set_title("示例：构成占比")
 save(fig, "example-pie", pdf=True)
 
 print("done:", sorted(os.listdir(OUT)))
